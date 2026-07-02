@@ -1,0 +1,31 @@
+node_modules/
+dist/
+build/
+
+# Secrets — NEVER commit
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+
+# Playwright output
+playwright-report/
+test-results/
+blob-report/
+playwright/.cache/
+
+# AI artifacts (regenerated each run)
+reports/latest/
+.healing-cache.json
+
+# IDE / assistant tooling
+.vscode/
+.idea/
+.claude/
+*.swp
+.DS_Store
+
+# Logs
+*.log
+npm-debug.log*

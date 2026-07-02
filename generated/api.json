@@ -1,0 +1,100 @@
+[
+  {
+    "id": "auth-missing-token",
+    "title": "Request without Authorization header returns 401",
+    "method": "GET",
+    "path": "/users",
+    "auth": "none",
+    "body": null,
+    "expected": {
+      "status": 401,
+      "schema": "{ error: string }",
+      "assertions": [
+        "Response status is 401",
+        "Response body contains an 'error' field of type string",
+        "Response body error message indicates missing or required token",
+        "Response does not contain any user data"
+      ]
+    },
+    "category": "auth"
+  },
+  {
+    "id": "auth-expired-token",
+    "title": "Request with expired JWT returns 401 with expiration message",
+    "method": "GET",
+    "path": "/users",
+    "auth": "expired-jwt",
+    "body": null,
+    "expected": {
+      "status": 401,
+      "schema": "{ error: string, code: string }",
+      "assertions": [
+        "Response status is 401",
+        "Response body contains a 'code' field equal to 'TOKEN_EXPIRED'",
+        "Response body contains an 'error' field describing token expiration",
+        "Response does not contain any user data"
+      ]
+    },
+    "category": "auth"
+  },
+  {
+    "id": "auth-malformed-token",
+    "title": "Request with malformed JWT returns 401 with invalid token message",
+    "method": "GET",
+    "path": "/users",
+    "auth": "invalid-jwt",
+    "body": null,
+    "expected": {
+      "status": 401,
+      "schema": "{ error: string, code: string }",
+      "assertions": [
+        "Response status is 401",
+        "Response body contains a 'code' field equal to 'TOKEN_INVALID'",
+        "Response body contains an 'error' field describing an invalid token",
+        "Response does not contain any user data"
+      ]
+    },
+    "category": "auth"
+  },
+  {
+    "id": "crud-create-user",
+    "title": "POST /users with valid body and valid JWT creates a new user",
+    "method": "POST",
+    "path": "/users",
+    "auth": "valid-jwt",
+    "body": {
+      "name": "Jane Doe",
+      "email": "jane.doe@example.com",
+      "role": "member"
+    },
+    "expected": {
+      "status": 201,
+      "schema": "{ id: string, name: string, email: string, role: string, createdAt: string }",
+      "assertions": [
+        "Response status is 201",
+        "Response body contains an 'id' field that is a non-empty string",
+        "Response body 'name' equals 'Jane Doe'",
+        "Response body 'email' equals 'jane.doe@example.com'",
+        "Response body 'role' equals 'member'",
+        "Response body contains a 'createdAt' field in ISO 8601 format",
+        "Location header is present and contains the new resource URL"
+      ]
+    },
+    "category": "crud"
+  },
+  {
+    "id": "crud-read-user-list",
+    "title": "GET /users with valid JWT returns paginated list of users",
+    "method": "GET",
+    "path": "/users",
+    "auth": "valid-jwt",
+    "body": null,
+    "expected": {
+      "status": 200,
+      "schema": "{ data: Array<{ id: string, name: string, email: string, role: string }>, total: number, page: number, pageSize: number }",
+      "assertions": [
+        "Response status is 200",
+        "Response body contains a 'data' field that is an array",
+        "Each item in 'data' has 'id', 'name', 'email', and 'role' fields",
+        "Response body contains 'total' as a non-negative integer",
+        "Response body contains 'page' as a positive

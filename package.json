@@ -1,0 +1,34 @@
+{
+  "name": "testmu-sdet1-mohitnandan",
+  "version": "1.0.0",
+  "description": "AI-native Playwright + TypeScript test framework — TestMu AI SDET-1 assessment",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "playwright test",
+    "test:ui": "playwright test tests/login tests/dashboard",
+    "test:api": "playwright test tests/api",
+    "test:headed": "playwright test --headed",
+    "test:report": "playwright show-report",
+    "classify": "tsx scripts/classify-run.ts",
+    "generate": "tsx scripts/generate-tests.ts",
+    "typecheck": "tsc --noEmit",
+    "audit:secrets": "node scripts/audit-secrets.js"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.0",
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  },
+  "dependencies": {
+    "@ai-sdk/anthropic": "^1.0.0",
+    "@ai-sdk/groq": "^1.0.0",
+    "ai": "^4.0.0",
+    "dotenv": "^16.4.7",
+    "zod": "^3.24.1"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
