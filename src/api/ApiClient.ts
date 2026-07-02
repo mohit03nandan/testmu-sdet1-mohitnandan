@@ -15,7 +15,10 @@
 import type { APIRequestContext, APIResponse } from '@playwright/test';
 
 const JSON_PLACEHOLDER = 'https://jsonplaceholder.typicode.com';
-const HTTPBIN = 'https://httpbin.org';
+// Using httpbingo.org (Go rewrite of httpbin by same author, mreiferson/go-httpbin) instead of
+// httpbin.org because httpbin.org intermittently blocks cloud data-center IPs including
+// GitHub Actions runners. httpbingo is a drop-in API replacement.
+const HTTPBIN = 'https://httpbingo.org';
 
 export class ApiClient {
   constructor(private readonly request: APIRequestContext) {}
@@ -56,11 +59,12 @@ export class ApiClient {
   bearerCheck(token: string | null): Promise<APIResponse> {
     const headers: Record<string, string> = {};
     if (token !== null) headers['Authorization'] = `Bearer ${token}`;
-    return this.request.get(`${HTTPBIN}/bearer`, { headers });
+    // Longer timeout because httpbingo cold-starts on some regions; still bounded so we fail fast on outages.
+    return this.request.get(`${HTTPBIN}/bearer`, { headers, timeout: 20_000 });
   }
 
   /** /status/{code} echoes any HTTP status — useful for 4xx/5xx path tests. */
   simulateStatus(code: number): Promise<APIResponse> {
-    return this.request.get(`${HTTPBIN}/status/${code}`);
+    return this.request.get(`${HTTPBIN}/status/${code}`, { timeout: 20_000 });
   }
 }

@@ -134,6 +134,14 @@ async function main() {
 }
 
 main().catch(err => {
-  log.err(String(err));
-  process.exit(1);
+  // AI unavailability should NOT fail the CI job — tests already ran, we just couldn't classify.
+  // We still surface the error and write a stub report so the artifact upload has something.
+  log.err(`Classifier failed: ${err}`);
+  try {
+    mkdirSync(OUT_DIR, { recursive: true });
+    writeFileSync(`${OUT_DIR}/flaky-report.md`,
+      `# Flaky Test Classification Report\n\n_Classifier could not run: ${String(err)}_\n\n` +
+      `Verify \`ANTHROPIC_API_KEY\` (or \`GROQ_API_KEY\` + \`AI_PROVIDER=groq\`) is set as a secret.\n`);
+  } catch { /* best effort */ }
+  process.exit(0);
 });

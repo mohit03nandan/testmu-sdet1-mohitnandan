@@ -43,6 +43,7 @@ jobs:
 
       - name: Classify failures via LLM
         if: always()
+        continue-on-error: true
         run: npm run classify
         env:
           AI_PROVIDER: ${{ vars.AI_PROVIDER || 'anthropic' }}

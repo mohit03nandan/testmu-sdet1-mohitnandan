@@ -21,8 +21,10 @@ test.describe('API — auth token', () => {
 
   test('malformed Authorization header (missing "Bearer") returns 401', async ({ request }) => {
     // Not using the client wrapper here — we want to send a *broken* header.
-    const res = await request.get('https://httpbin.org/bearer', {
+    // Same reasoning as ApiClient.ts: httpbingo mirror over httpbin.org for CI reliability.
+    const res = await request.get('https://httpbingo.org/bearer', {
       headers: { Authorization: 'not-a-bearer-token' },
+      timeout: 20_000,
     });
     expect(res.status()).toBe(401);
   });
