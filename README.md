@@ -1,5 +1,10 @@
 # testmu-sdet1-mohitnandan
 
+[![e2e](https://github.com/mohit03nandan/testmu-sdet1-mohitnandan/actions/workflows/ci.yml/badge.svg)](https://github.com/mohit03nandan/testmu-sdet1-mohitnandan/actions/workflows/ci.yml)
+[![Playwright](https://img.shields.io/badge/Playwright-1.49-45ba4b?logo=playwright)](https://playwright.dev)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.7-3178c6?logo=typescript)](https://www.typescriptlang.org)
+[![Powered by Claude](https://img.shields.io/badge/AI-Claude%20Sonnet%204.6-6b4de6?logo=anthropic)](https://www.anthropic.com)
+
 AI-native Playwright + TypeScript test framework — TestMu AI SDET-1 assessment.
 
 Built by **Mohit Nandan** — [github.com/mohit03nandan](https://github.com/mohit03nandan)

@@ -68,6 +68,29 @@ reliability upgrade over "prompt-and-parse".
 
 ---
 
+## Real debugging story from this project
+
+The first CI run went red. Two API tests timed out against `httpbin.org` — same tests
+that passed locally in 15s. Classic "works on my machine, breaks in CI" moment.
+
+Root cause: httpbin.org intermittently blocks cloud data-center IPs, including GitHub-hosted
+Actions runners. Well-documented issue but not something I would have hit without a
+real CI run.
+
+Fix:
+1. Swap `httpbin.org` → `httpbingo.org` (Go rewrite by the same author, same API surface,
+   drop-in replacement, stable from GH runners). Verified with a quick `curl` from CLI.
+2. Raise per-request timeout to 20s to survive cold starts.
+3. Add `continue-on-error: true` on the AI-classifier step and make the script exit 0
+   on LLM unavailability — the AI classification is *additive*, not blocking. Tests
+   already ran; a missing key shouldn't turn the whole build red.
+4. Rerun. Green.
+
+**Interview takeaway:** the JD asks for "no-touch CI/CD" and "Root Cause Mastery". This
+was a small-but-real incident that showed both — I didn't just paper over it with retries,
+I found the root cause, replaced the flaky dependency, and hardened the pipeline so a
+future LLM outage can't take down the suite.
+
 ## Tools I explicitly did NOT use (and why)
 
 - **GitHub Copilot** — I use Claude Code for the same purpose and running two AI assistants would
